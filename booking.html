@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Ride - Lantapan MultiRide Transport Service</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="img/logo.jpg" alt="Lantapan MultiRide logo" class="site-logo">
+                    <span>Lantapan MultiRide</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vehicles.html">Vehicles</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="booking.html" class="active">Book Now</a></li>
+                    <li><a href="my-bookings.html">My Bookings</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-calendar-check"></i> Book Your Ride</h1>
+            <p>Plan your perfect journey with Lantapan MultiRide</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-wrapper">
+                <!-- Booking Form -->
+                <div class="booking-form-container">
+                    <form id="bookingForm" class="booking-form">
+                        <h2>Booking Details</h2>
+                        
+                        <!-- Trip Type -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-route"></i> Trip Type</h3>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tripType" value="one-way" checked>
+                                    <span>One-Way Trip</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tripType" value="round-trip">
+                                    <span>Round Trip</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tripType" value="multi-destination">
+                                    <span>Multi-Destination Tour</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Selection -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-car"></i> Select Vehicle Type</h3>
+                            <div class="vehicle-selection">
+                                <label class="vehicle-option">
+                                    <input type="radio" name="vehicleType" value="motorcycle" data-capacity="2" data-base-price="200">
+                                    <div class="vehicle-option-content">
+                                        <i class="fas fa-motorcycle"></i>
+                                        <span class="vehicle-name">Motorcycle</span>
+                                        <span class="vehicle-info">1-2 passengers</span>
+                                        <span class="vehicle-price">₱200 base fare</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-option">
+                                    <input type="radio" name="vehicleType" value="sedan" data-capacity="4" data-base-price="500" checked>
+                                    <div class="vehicle-option-content">
+                                        <i class="fas fa-car"></i>
+                                        <span class="vehicle-name">Sedan</span>
+                                        <span class="vehicle-info">Up to 4 passengers</span>
+                                        <span class="vehicle-price">₱500 base fare</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-option">
+                                    <input type="radio" name="vehicleType" value="suv" data-capacity="6" data-base-price="800">
+                                    <div class="vehicle-option-content">
+                                        <i class="fas fa-car-side"></i>
+                                        <span class="vehicle-name">SUV</span>
+                                        <span class="vehicle-info">Up to 6 passengers</span>
+                                        <span class="vehicle-price">₱800 base fare</span>
+                                    </div>
+                                </label>
+                                <label class="vehicle-option">
+                                    <input type="radio" name="vehicleType" value="van" data-capacity="12" data-base-price="1200">
+                                    <div class="vehicle-option-content">
+                                        <i class="fas fa-shuttle-van"></i>
+                                        <span class="vehicle-name">Van</span>
+                                        <span class="vehicle-info">Up to 12 passengers</span>
+                                        <span class="vehicle-price">₱1,200 base fare</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Destination Selection -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-map-marked-alt"></i> Destinations</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickupLocation">Pickup Location *</label>
+                                    <select id="pickupLocation" name="pickupLocation" required>
+                                        <option value="">Select pickup point</option>
+                                        <option value="Lantapan Town Center">Lantapan Town Center</option>
+                                        <option value="Barangay Songco">Barangay Songco</option>
+                                        <option value="Barangay Kabalasan">Barangay Kabalasan</option>
+                                        <option value="Barangay Kulaman">Barangay Kulaman</option>
+                                        <option value="Hotel/Resort">Hotel/Resort</option>
+                                        <option value="Other">Other Location</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="primaryDestination">Primary Destination *</label>
+                                    <select id="primaryDestination" name="primaryDestination" required>
+                                        <option value="">Select destination</option>
+                                        <option value="Cinchona Forest Reserve" data-distance="12">Cinchona Forest Reserve (Brgy. Kaatuan) — 12 km</option>
+                                        <option value="Mount Kitanglad" data-distance="15">Mount Kitanglad & Mount Dulang‑Dulang — 15 km</option>
+                                        <option value="Binahon Agro-Forestry Farm" data-distance="10">Binahon Agro‑Forestry Farm (Brgy. Songco) — 10 km</option>
+                                        <option value="Chukoohills Café & Resto" data-distance="6">Chukoohills Café & Resto (Brgy. Kaatuan) — 6 km</option>
+                                        <option value="Café sa Bukid" data-distance="7">Café sa Bukid (Brgy. Kibangay) — 7 km</option>
+                                        <option value="Tigbe Spring Resort" data-distance="9">Tigbe Spring Resort (Brgy. Kulasihan) — 9 km</option>
+                                        <option value="Queen Heart Resort" data-distance="9">Queen Heart Resort (Brgy. Kulasihan) — 9 km</option>
+                                        <option value="Ayahay" data-distance="8">Ayahay (Brgy. Kibangay) — 8 km</option>
+                                        <option value="Soil Painting Gallery – Salima Saway" data-distance="11">Soil Painting Gallery – Salima Saway (Brgy. Songco) — 11 km</option>
+                                        <option value="El Paso (Restaurant & Grounds)" data-distance="10">El Paso (Restaurant & Grounds) (Brgy. Songco) — 10 km</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="additionalDestinations" class="additional-destinations">
+                                <!-- Additional destinations will be added here dynamically -->
+                            </div>
+
+                            <button type="button" id="addDestination" class="btn btn-outline btn-small">
+                                <i class="fas fa-plus"></i> Add Another Destination
+                            </button>
+                        </div>
+
+                        <!-- Date and Time -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-calendar"></i> Date & Time</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="travelDate">Travel Date *</label>
+                                    <input type="date" id="travelDate" name="travelDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="travelTime">Pickup Time *</label>
+                                    <input type="time" id="travelTime" name="travelTime" required>
+                                </div>
+                            </div>
+                            <div id="returnDateSection" class="form-row" style="display: none;">
+                                <div class="form-group">
+                                    <label for="returnDate">Return Date</label>
+                                    <input type="date" id="returnDate" name="returnDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="returnTime">Return Time</label>
+                                    <input type="time" id="returnTime" name="returnTime">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passenger Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-users"></i> Passenger Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="numPassengers">Number of Passengers *</label>
+                                    <input type="number" id="numPassengers" name="numPassengers" min="1" max="12" value="1" required>
+                                    <small id="capacityWarning" class="capacity-warning"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="luggage">Luggage/Bags</label>
+                                    <select id="luggage" name="luggage">
+                                        <option value="none">No luggage</option>
+                                        <option value="small">Small bags only</option>
+                                        <option value="medium">Medium bags (1-2)</option>
+                                        <option value="large">Large bags (3+)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Special Needs -->
+                            <div class="special-needs">
+                                <h4>Special Accommodations</h4>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="isPWD" id="isPWD">
+                                        <span><i class="fas fa-wheelchair"></i> PWD (Person with Disability)</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="isSenior" id="isSenior">
+                                        <span><i class="fas fa-user-clock"></i> Senior Citizen (60+ years old)</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="needsAssistance" id="needsAssistance">
+                                        <span><i class="fas fa-hands-helping"></i> Requires Special Assistance</span>
+                                    </label>
+                                </div>
+                                <div class="form-group" id="specialNeedsDetails" style="display: none;">
+                                    <label for="specialNeedsText">Please specify special requirements:</label>
+                                    <textarea id="specialNeedsText" name="specialNeedsText" rows="3" placeholder="Describe any special accommodations needed..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-id-card"></i> Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="Juan Dela Cruz">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" placeholder="juan@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Contact Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+63 XXX XXX XXXX">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emergencyContact">Emergency Contact</label>
+                                    <input type="tel" id="emergencyContact" name="emergencyContact" placeholder="+63 XXX XXX XXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Notes -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-comment-alt"></i> Additional Notes</h3>
+                            <div class="form-group">
+                                <label for="additionalNotes">Special Requests or Instructions</label>
+                                <textarea id="additionalNotes" name="additionalNotes" rows="4" placeholder="Any specific requests, pickup instructions, or other details we should know..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-section">
+                            <label class="checkbox-label terms-checkbox">
+                                <input type="checkbox" name="agreeTerms" id="agreeTerms" required>
+                                <span>I agree to the terms and conditions and cancellation policy *</span>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-check-circle"></i> Confirm Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Booking Summary Sidebar -->
+                <div class="booking-summary">
+                    <h2>Booking Summary</h2>
+                    <div id="summaryContent">
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-car"></i> Vehicle:</span>
+                            <span class="summary-value" id="summaryVehicle">Sedan</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-users"></i> Passengers:</span>
+                            <span class="summary-value" id="summaryPassengers">1</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-route"></i> Trip Type:</span>
+                            <span class="summary-value" id="summaryTripType">One-Way Trip</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-map-marker-alt"></i> From:</span>
+                            <span class="summary-value" id="summaryPickup">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-map-marker-alt"></i> To:</span>
+                            <span class="summary-value" id="summaryDestination">Not selected</span>
+                        </div>
+                        <div id="summaryAdditionalDestinations"></div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-calendar"></i> Date:</span>
+                            <span class="summary-value" id="summaryDate">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label"><i class="fas fa-clock"></i> Time:</span>
+                            <span class="summary-value" id="summaryTime">Not selected</span>
+                        </div>
+                        <div id="summarySpecialNeeds" class="summary-special" style="display: none;">
+                            <div class="summary-item special-badge">
+                                <i class="fas fa-star"></i>
+                                <span>Special Accommodations Required</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-pricing">
+                        <div class="price-item">
+                            <span>Base Fare:</span>
+                            <span id="baseFare">₱500</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Distance Fee:</span>
+                            <span id="distanceFee">₱0</span>
+                        </div>
+                        <div class="price-item" id="returnFeeItem" style="display: none;">
+                            <span>Return Trip:</span>
+                            <span id="returnFee">₱0</span>
+                        </div>
+                        <div class="price-item discount" id="discountItem" style="display: none;">
+                            <span>PWD/Senior Discount (20%):</span>
+                            <span id="discountAmount">-₱0</span>
+                        </div>
+                        <div class="price-total">
+                            <span>Total Estimated Fare:</span>
+                            <span id="totalFare">₱500</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>This is an estimated fare. Final fare may vary based on actual route and conditions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car-side"></i> Lantapan MultiRide</h3>
+                    <p>Your trusted partner for safe, inclusive, and reliable transportation in Lantapan.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="vehicles.html">Vehicles</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Lantapan, Bukidnon</p>
+                    <p><i class="fas fa-phone"></i> +63 XXX XXX XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lantapan MultiRide Transport Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2>Booking Confirmed!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your booking has been successfully submitted.</p>
+                <div class="booking-reference">
+                    <strong>Booking Reference:</strong>
+                    <span id="bookingReference"></span>
+                </div>
+                <p class="modal-message">We'll contact you shortly to confirm the details. You can view your booking in the "My Bookings" section.</p>
+            </div>
+            <div class="modal-actions">
+                <a href="my-bookings.html" class="btn btn-primary">View My Bookings</a>
+                <a href="index.html" class="btn btn-outline">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

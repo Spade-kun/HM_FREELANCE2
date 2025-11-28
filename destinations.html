@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Lantapan MultiRide Transport Service</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="img/logo.jpg" alt="Lantapan MultiRide logo" class="site-logo">
+                    <span>Lantapan MultiRide</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vehicles.html">Vehicles</a></li>
+                    <li><a href="destinations.html" class="active">Destinations</a></li>
+                    <li><a href="booking.html">Book Now</a></li>
+                    <li><a href="my-bookings.html">My Bookings</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-map-marked-alt"></i> Explore Lantapan</h1>
+            <p>Discover the natural wonders and cultural treasures of our beautiful municipality</p>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="destinations-section">
+        <div class="container">
+            <!-- Featured Destination -->
+            <div class="featured-destination">
+                <div class="featured-content">
+                    <div class="featured-image-container">
+                        <img src="img/Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)p1.jpg" alt="Mount Kitanglad & Mount Dulang‑Dulang" class="featured-img active" data-index="0">
+                        <img src="img/Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)p2.jpg" alt="Mount Kitanglad & Mount Dulang‑Dulang" class="featured-img" data-index="1">
+                        <button class="img-nav-btn prev-btn" onclick="changeFeaturedImage(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="img-nav-btn next-btn" onclick="changeFeaturedImage(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="img-indicators">
+                            <span class="indicator active" onclick="setFeaturedImage(0)"></span>
+                            <span class="indicator" onclick="setFeaturedImage(1)"></span>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <span class="featured-badge">Most Popular</span>
+                        <h2>Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)</h2>
+                        <p class="destination-description">
+                            Experience the majesty of the second-highest peak in the Philippines. Mount Kitanglad is home to rich biodiversity, 
+                            endemic species, and breathtaking views. This protected area offers pristine forests, unique flora and fauna, 
+                            and an unforgettable adventure for nature lovers and mountaineers alike.
+                        </p>
+                        <div class="destination-features">
+                            <span><i class="fas fa-hiking"></i> Hiking & Trekking</span>
+                            <span><i class="fas fa-camera"></i> Photography</span>
+                            <span><i class="fas fa-leaf"></i> Wildlife Viewing</span>
+                            <span><i class="fas fa-spa"></i> Nature Therapy</span>
+                        </div>
+                        <div class="destination-details">
+                            <div class="detail-item">
+                                <i class="fas fa-road"></i>
+                                <span>15 km from town center</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30-45 min drive</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-tag"></i>
+                                <span>Free entry (registration required)</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?destination=mount-kitanglad" class="btn btn-primary">Book a Ride Here</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Destinations -->
+            <div class="destinations-grid-full">
+                <!-- Cinchona Forest Reserve -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Cinchona Forest Reserve (Brgy. Kaatuan).jpg" alt="Cinchona Forest Reserve">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Cinchona Forest Reserve (Brgy. Kaatuan)</h3>
+                        <p>A cool montane forest area known for cinchona trees, biodiversity, and peaceful nature walks.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-tree"></i> Forest Walks</span>
+                            <span class="tag"><i class="fas fa-camera"></i> Photography</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 12 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 25-30 mins</div>
+                        </div>
+                        <a href="booking.html?destination=cinchona-forest" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Mount Kitanglad & Mount Dulang-Dulang -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image multi-image">
+                        <img src="img/Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)p1.jpg" alt="Mount Kitanglad" class="dest-img active" data-dest="mount-kitanglad">
+                        <img src="img/Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)p2.jpg" alt="Mount Kitanglad" class="dest-img" data-dest="mount-kitanglad">
+                        <button class="img-nav-btn-small prev-btn-small" onclick="changeDestImage('mount-kitanglad', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="img-nav-btn-small next-btn-small" onclick="changeDestImage('mount-kitanglad', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Mount Kitanglad & Mount Dulang‑Dulang (via Lantapan jump-off)</h3>
+                        <p>Gateway to highland treks and stunning vistas. Popular jump-off for experienced mountaineers and nature lovers.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-hiking"></i> Trekking</span>
+                            <span class="tag"><i class="fas fa-leaf"></i> Biodiversity</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 15 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 30-45 mins</div>
+                        </div>
+                        <a href="booking.html?destination=mount-kitanglad" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Binahon Agro-Forestry Farm -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image multi-image">
+                        <img src="img/Binahon Agro‑Forestry Farm (Brgy. Songco)p1.jpg" alt="Binahon Agro-Forestry Farm" class="dest-img active" data-dest="binahon">
+                        <img src="img/Binahon Agro‑Forestry Farm (Brgy. Songco)p2.jpg" alt="Binahon Agro-Forestry Farm" class="dest-img" data-dest="binahon">
+                        <button class="img-nav-btn-small prev-btn-small" onclick="changeDestImage('binahon', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="img-nav-btn-small next-btn-small" onclick="changeDestImage('binahon', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Binahon Agro‑Forestry Farm (Brgy. Songco)</h3>
+                        <p>A thriving agroforestry site showcasing sustainable farming, farm tours, and local produce.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-apple-alt"></i> Agri-Tourism</span>
+                            <span class="tag"><i class="fas fa-handshake"></i> Farm Tours</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 10 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 20-25 mins</div>
+                        </div>
+                        <a href="booking.html?destination=binahon-farm" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Chukoohills Café & Resto -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image multi-image">
+                        <img src="img/Chukoohills Café & Resto (Brgy. Kaatuan)p1.jpg" alt="Chukoohills Café & Resto" class="dest-img active" data-dest="chukoohills">
+                        <img src="img/Chukoohills Café & Resto (Brgy. Kaatuan)p2.jpg" alt="Chukoohills Café & Resto" class="dest-img" data-dest="chukoohills">
+                        <button class="img-nav-btn-small prev-btn-small" onclick="changeDestImage('chukoohills', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="img-nav-btn-small next-btn-small" onclick="changeDestImage('chukoohills', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Chukoohills Café & Resto (Brgy. Kaatuan)</h3>
+                        <p>A hilltop café with great views, local coffee and snacks — a relaxing stop for visitors.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-coffee"></i> Café</span>
+                            <span class="tag"><i class="fas fa-camera"></i> Viewpoint</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 6 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 12-15 mins</div>
+                        </div>
+                        <a href="booking.html?destination=chukoohills-cafe" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Café sa Bukid -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Café sa Bukid (Brgy. Kibangay).jpg" alt="Café sa Bukid">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Café sa Bukid (Brgy. Kibangay)</h3>
+                        <p>Cozy countryside café offering local treats and farm-to-table flavors.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-utensils"></i> Local Food</span>
+                            <span class="tag"><i class="fas fa-leaf"></i> Farm-to-Table</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 7 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 15-20 mins</div>
+                        </div>
+                        <a href="booking.html?destination=cafe-sa-bukid" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Tigbe Spring Resort -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Tigbe Spring Resort (Brgy. Kulasihan).jpg" alt="Tigbe Spring Resort">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Tigbe Spring Resort (Brgy. Kulasihan)</h3>
+                        <p>Natural springs and resort facilities ideal for family outings and relaxation.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-swimming-pool"></i> Swimming</span>
+                            <span class="tag"><i class="fas fa-spa"></i> Picnic</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 9 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 20-25 mins</div>
+                        </div>
+                        <a href="booking.html?destination=tigbe-spring" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Queen Heart Resort -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Queen Heart Resort (Brgy. Kulasihan).jpg" alt="Queen Heart Resort">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Queen Heart Resort (Brgy. Kulasihan)</h3>
+                        <p>Resort accommodation with leisure facilities and nearby attractions for visitors.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-bed"></i> Accommodation</span>
+                            <span class="tag"><i class="fas fa-swimming-pool"></i> Resort</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 9 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 20-25 mins</div>
+                        </div>
+                        <a href="booking.html?destination=queen-heart-resort" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Ayahay -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Ayahay (Brgy. Kibangay).jpg" alt="Ayahay">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Ayahay (Brgy. Kibangay)</h3>
+                        <p>A cultural spot featuring local crafts and community activities — great for cultural immersion.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-hand-holding-heart"></i> Culture</span>
+                            <span class="tag"><i class="fas fa-shop"></i> Local Crafts</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 8 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 18-22 mins</div>
+                        </div>
+                        <a href="booking.html?destination=ayahay" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Soil Painting Gallery – Salima Saway -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image">
+                        <img src="img/Soil Painting Gallery – Salima Saway (Brgy. Songco).jpg" alt="Soil Painting Gallery">
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>Soil Painting Gallery – Salima Saway (Brgy. Songco)</h3>
+                        <p>An art gallery showcasing local soil-painting techniques and works by Salima Saway.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-paint-brush"></i> Arts</span>
+                            <span class="tag"><i class="fas fa-landmark"></i> Gallery</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 11 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 22-28 mins</div>
+                        </div>
+                        <a href="booking.html?destination=soil-painting-gallery" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- El Paso (Restaurant & Grounds) -->
+                <div class="destination-detail-card">
+                    <div class="destination-card-image multi-image">
+                        <img src="img/El Paso (Restaurant & Grounds) (Brgy. Songco)p1.jpg" alt="El Paso" class="dest-img active" data-dest="elpaso">
+                        <img src="img/El Paso (Restaurant & Grounds) (Brgy. Songco)p2.jpg" alt="El Paso" class="dest-img" data-dest="elpaso">
+                        <button class="img-nav-btn-small prev-btn-small" onclick="changeDestImage('elpaso', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="img-nav-btn-small next-btn-small" onclick="changeDestImage('elpaso', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="destination-card-content">
+                        <h3>El Paso (Restaurant & Grounds) (Brgy. Songco)</h3>
+                        <p>A popular local restaurant and events ground serving hearty meals and hosting gatherings.</p>
+                        <div class="destination-tags">
+                            <span class="tag"><i class="fas fa-utensils"></i> Dining</span>
+                            <span class="tag"><i class="fas fa-calendar-alt"></i> Events</span>
+                        </div>
+                        <div class="destination-info-row">
+                            <div class="info-badge"><i class="fas fa-road"></i> 10 km</div>
+                            <div class="info-badge"><i class="fas fa-clock"></i> 20-25 mins</div>
+                        </div>
+                        <a href="booking.html?destination=el-paso" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section class="travel-tips">
+        <div class="container">
+            <h2 class="section-title">Travel Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Best Time to Visit</h3>
+                    <p>November to April offers the best weather. Early morning trips provide cooler temperatures and clearer views.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>What to Bring</h3>
+                    <p>Comfortable clothing, sunscreen, hat, water bottle, camera, and light jacket for higher elevations.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety First</h3>
+                    <p>Follow your driver's guidance, respect nature and local customs, and always inform someone of your itinerary.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Support Local</h3>
+                    <p>Purchase from local vendors, respect the environment, and engage with community tourism initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Explore These Destinations?</h2>
+                <p>Book your multiride transport service now and start your Lantapan adventure</p>
+                <a href="booking.html" class="btn btn-primary btn-large">Book Your Ride</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car-side"></i> Lantapan MultiRide</h3>
+                    <p>Your trusted partner for safe, inclusive, and reliable transportation in Lantapan.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="vehicles.html">Vehicles</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Lantapan, Bukidnon</p>
+                    <p><i class="fas fa-phone"></i> +63 XXX XXX XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lantapan MultiRide Transport Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
